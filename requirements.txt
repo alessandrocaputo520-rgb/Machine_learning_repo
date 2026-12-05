@@ -1,0 +1,25 @@
+# Core Deep Learning & Vision
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Dataset Acquisition (Open Images V7)
+fiftyone>=0.23.0
+
+# Image Processing & CIE Lab Color Space
+scikit-image>=0.22.0
+Pillow>=10.0.0
+opencv-python>=4.9.0
+
+# Evaluation Metrics & Scientific Computing
+torchmetrics>=1.3.0
+numpy>=1.26.0
+pandas>=2.1.0
+scipy>=1.11.0
+
+# Configuration, Logging & Visualization
+PyYAML>=6.0.1
+matplotlib>=3.8.0
+tqdm>=4.66.0
+
+# Testing
+pytest>=8.0.0

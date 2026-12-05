@@ -1,0 +1,34 @@
+# Python & Test
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Ambienti virtuali
+.venv/
+venv/
+env/
+
+# Dataset grezzi e immagini scaricate (pesanti, restano locali)
+data/raw/
+*.jpg
+*.jpeg
+*.png
+!outputs/sample_report/*.png
+
+# Pesi dei modelli e output di training/valutazione
+checkpoints/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# IDE & Sistema Operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
