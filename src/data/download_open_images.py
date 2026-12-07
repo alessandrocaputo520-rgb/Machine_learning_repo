@@ -170,7 +170,7 @@ def is_color_image_array(
 
 def validate_image_file(
     path: Path,
-    min_size: int = 128,
+    min_size: int = 256,
     min_mean_chroma: float = 2.0,
     min_p95_chroma: float = 5.0,
 ) -> ImageCheckResult:
@@ -247,7 +247,7 @@ def download_category_from_fiftyone(
     raw_dir: Path,
     seen_ids: Set[str],
     phase: int,
-    min_size: int = 128,
+    min_size: int = 256,
     fo_split: str = "train",
     oversample_factor: float = 1.4,
     seed: int = 42,
@@ -399,8 +399,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--min-size",
         type=int,
-        default=128,
-        help="Minimum height/width in pixels (use 128 for Phase 1, or 256 if pre-filtering for Phase 2).",
+        default=256,
+        help="Minimum height/width in pixels (default 256 so Phase 1 images stay valid for Phase 2).",
     )
     parser.add_argument(
         "--fo-split",

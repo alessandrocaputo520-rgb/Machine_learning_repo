@@ -34,7 +34,7 @@ La funzione `compute_category_targets(total_images)` calcola i target esatti per
 *(Prima di lanciare la query, `_filter_valid_open_images_classes` verifica i nomi delle classi rispetto all'elenco ufficiale Open Images V7 esposto da FiftyOne, evitando errori su eventuali etichette non riconosciute.)*
 
 #### Controlli di Qualità, Deduplicazione e Ispezione Manuale
-- **Validazione file (`validate_image_file`):** verifica che l'immagine si apra correttamente in RGB e che la dimensione minima (`min(width, height)`) sia almeno `--min-size` (default `128` px per Fase 1; impostabile a `256` px se si vuole pre-filtrare già per Fase 2).
+- **Validazione file (`validate_image_file`):** verifica che l'immagine si apra correttamente in RGB e che la dimensione minima (`min(width, height)`) sia almeno `--min-size` (default `256` px, così tutte le immagini della Fase 1 restano valide a risoluzione nativa anche per la Fase 2 a `256×256`).
 - **Scarto immagini in scala di grigi (`is_color_image_array`):** converte una miniatura in CIE Lab e calcola la norma della crominanza $\sqrt{a^2 + b^2}$; scarta le foto B&W/monocromatiche (`mean_chroma < 2.0` oppure `95° percentile < 5.0`).
 - **Deduplicazione tra categorie:** mantiene un insieme globale `seen_ids` (caricando anche eventuali voci già presenti in `data/raw/catalog.csv`) così ogni immagine appartiene a una sola macro-categoria primaria.
 - **Catalogo master (`data/raw/catalog.csv`):** salva i metadati con colonne `image_id, filepath, category, width, height, phase`.
@@ -99,7 +99,7 @@ Il codice dello Step 2 è pronto, ma **lo scaricamento effettivo delle 5.000 imm
 pip install -r requirements.txt
 
 # 2. Download selettivo di 5.000 immagini bilanciate da Open Images V7 + griglia di ispezione
-python -m src.data.download_open_images --total-images 5000 --phase 1 --min-size 128
+python -m src.data.download_open_images --total-images 5000 --phase 1 --min-size 256
 
 # 3. Generazione degli split fissi 80% / 10% / 10% (4.000 / 500 / 500)
 python -m src.data.prepare_splits
