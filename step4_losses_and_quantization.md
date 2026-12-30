@@ -111,7 +111,7 @@ con $c_q$ i centri dei bin e $T = 0.38$ di default. Poiché $\log \hat z$ corris
 
 ## 4. Cross-Entropy con Class Rebalancing (`src/losses/classification.py`)
 
-$$\mathcal{L}_{cl} = -\frac{1}{BHW}\sum_{b,h,w} v(Z_{b,h,w}) \sum_{q} Z_{b,h,w,q}\,\log \hat Z_{b,h,w,q}, \qquad v(Z_{h,w}) = w_{q^*},\; q^* = \arg\max_q Z_{h,w,q}$$
+$$\mathcal{L}_{cl} = -\frac{1}{BHW}\sum_{b,h,w} v(Z_{b,h,w}) \sum_{q} Z_{b,h,w,q}\,\log \hat Z_{b,h,w,q}, \qquad v(Z_{h,w}) = w_{q^{\star}},\; q^{\star} = \operatorname{arg\,max}_q Z_{h,w,q}$$
 
 - `log_softmax` e tutto il calcolo sono forzati in **`float32`** con `autocast` disabilitato (stabilità sotto FP16).
 - La loss **non costruisce mai** il tensore denso $Z$: usa `log_probs.gather(1, indices)` sui soli 5 bin non nulli, mantenendo la memoria a $O(B \cdot K \cdot H \cdot W)$.
