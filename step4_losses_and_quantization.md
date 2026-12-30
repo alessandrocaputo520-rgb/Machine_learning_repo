@@ -91,7 +91,7 @@ Dati i logits $\hat Z$:
 
 $$p_q(T) = \frac{\exp(\log \hat z_q / T)}{\sum_j \exp(\log \hat z_j / T)}, \qquad (\hat a, \hat b) = \sum_q p_q(T)\, c_q$$
 
-con $c_q$ i centri dei bin e $T = 0.38$ di default. Poiché $\log \hat z = \text{log\_softmax}(\text{logits})$, è equivalente a `softmax(logits / T)`. L'output è già in scala normalizzata `[-1, 1]`, pronto per `recombine_lab_to_rgb_*`. Il test verifica i casi limite: $T \to 0$ ⇒ moda, $T = 1$ ⇒ media pura, e che una $T$ bassa produce crominanza media maggiore (colori più vividi).
+con $c_q$ i centri dei bin e $T = 0.38$ di default. Poiché $\log \hat z$ corrisponde a `log_softmax(logits)`, la formula è equivalente a `softmax(logits / T)`. L'output è già in scala normalizzata `[-1, 1]`, pronto per `recombine_lab_to_rgb_*`. Il test verifica i casi limite: $T \to 0$ ⇒ moda, $T = 1$ ⇒ media pura, e che una $T$ bassa produce crominanza media maggiore (colori più vividi).
 
 ### 3.4 Class rebalancing (prior sul solo training set)
 1. `accumulate_bin_counts(quantizer, batches)` conta i pixel per bin (assegnazione hard al bin più vicino) iterando i batch di ab.
@@ -122,7 +122,9 @@ $$\mathcal{L}_{cl} = -\frac{1}{BHW}\sum_{b,h,w} v(Z_{b,h,w}) \sum_{q} Z_{b,h,w,q
 
 ## 5. Perceptual Loss $L_1$ + VGG-16 (`src/losses/perceptual.py`)
 
-$$\mathcal{L}_{total} = \lambda_{L_1}\,\|\hat{ab} - ab\|_1 + \lambda_{perc} \sum_{l \in \{\text{relu2\_2, relu3\_3, relu4\_3}\}} w_l\, \left\|\phi_l(\hat I_{RGB}) - \phi_l(I_{RGB})\right\|_1$$
+$$\mathcal{L}_{total} = \lambda_{L_1}\,\|\hat{ab} - ab\|_1 + \lambda_{perc} \sum_{l \in \mathcal{S}} w_l\, \left\|\phi_l(\hat I_{RGB}) - \phi_l(I_{RGB})\right\|_1$$
+
+dove $\mathcal{S}$ è l'insieme dei layer VGG-16 usati (default: `relu2_2`, `relu3_3`, `relu4_3`) e $\phi_l$ le relative attivazioni.
 
 - **Ricostruzione RGB differenziabile:** $\hat I_{RGB}$ si ottiene da $(L, \hat a, \hat b)$ con `recombine_lab_to_rgb_torch` (Step 1), quindi il gradiente raggiunge la rete. L'immagine ground-truth è calcolata in `torch.no_grad()`.
 - **`VGG16FeatureExtractor`:** `torchvision.models.vgg16` con pesi ImageNet (`IMAGENET1K_V1`), troncata all'ultimo layer richiesto, `requires_grad=False` e **sempre in `eval()`** (il metodo `train()` è sovrascritto per non riattivare mai dropout/BN). Gli input sono normalizzati con media/std ImageNet. Layer disponibili: `relu1_2`, `relu2_2`, `relu3_3`, `relu4_3`, `relu5_3`.
